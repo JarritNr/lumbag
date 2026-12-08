@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://44nwphu4grms"]
+[gd_scene load_steps=21 format=3 uid="uid://44nwphu4grms"]
 
 [ext_resource type="Texture2D" uid="uid://cfkpnedqr5f3b" path="res://assets/environment/Beach_Tile.png" id="1_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://fon80amvddeo" path="res://scenes/player.tscn" id="1_uwrxv"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ity12xnktp26" path="res://scenes/ItemWorld.tscn" id="9_vtaks"]
 [ext_resource type="Resource" uid="uid://c0cc6u3berd4t" path="res://resources/items/wood.tres" id="10_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://psuqw764sb64" path="res://scenes/inventory_ui.tscn" id="11_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://cdxuqjrukbt03" path="res://scenes/dialogue_manager.tscn" id="12_kvuet"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kvuet"]
 texture = ExtResource("1_u5sy4")
@@ -145,6 +146,16 @@ position_smoothing_speed = 8.0
 
 [node name="Snoert" parent="Y-sorted" instance=ExtResource("3_dinhu")]
 position = Vector2(126, -11)
+CurrentMode = 0
+
+[node name="PatrolComponent" parent="Y-sorted/Snoert" index="2"]
+patrolPointsConfig = PackedVector3Array(16.285, -8.075, 1.905, -10.31, 5.62, 3.61)
+
+[node name="Snoert2" parent="Y-sorted" instance=ExtResource("3_dinhu")]
+position = Vector2(-120, -51)
+
+[node name="PatrolComponent" parent="Y-sorted/Snoert2" index="2"]
+patrolPointsConfig = PackedVector3Array()
 
 [node name="environment" type="Node" parent="."]
 
@@ -216,12 +227,17 @@ position = Vector2(41, -57)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="DialogueManager" parent="." instance=ExtResource("12_kvuet")]
 
-[node name="InventoryUI" parent="CanvasLayer" node_paths=PackedStringArray("player") instance=ExtResource("11_kvpfn")]
+[node name="IngameUI" type="CanvasLayer" parent="."]
+
+[node name="InventoryUI" parent="IngameUI" node_paths=PackedStringArray("player") instance=ExtResource("11_kvpfn")]
 offset_left = 101.0
 offset_top = 534.0
 offset_right = 137.3
 offset_bottom = 570.0
 scale = Vector2(2.5, 2.5)
 player = NodePath("../../Y-sorted/player")
+
+[editable path="Y-sorted/Snoert"]
+[editable path="Y-sorted/Snoert2"]

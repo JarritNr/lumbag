@@ -1,9 +1,12 @@
-[gd_scene load_steps=44 format=3 uid="uid://bqm45mn6pwtm4"]
+[gd_scene load_steps=45 format=3 uid="uid://bqm45mn6pwtm4"]
 
 [ext_resource type="Script" uid="uid://dfg14kcyttm5f" path="res://scripts/Npc.cs" id="1_abqhh"]
 [ext_resource type="Texture2D" uid="uid://cr7o7yjyp54ev" path="res://assets/snört.png" id="1_ideak"]
 [ext_resource type="Script" uid="uid://cine13qxr5gen" path="res://scripts/PatrolComponent.cs" id="4_tl2vt"]
 [ext_resource type="Script" uid="uid://cv7var8lwmuq8" path="res://scripts/FollowComponent.cs" id="5_hwkja"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7n8xq"]
+radius = 5.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xxcha"]
 load_path = "res://.godot/imported/snört.png-bef7a6701c7db29ec17491657c42a0a8.ctex"
@@ -299,6 +302,10 @@ radius = 89.0225
 [node name="NPC" type="CharacterBody2D"]
 script = ExtResource("1_abqhh")
 CurrentMode = 1
+
+[node name="collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_7n8xq")
 
 [node name="sprite" type="AnimatedSprite2D" parent="."]
 position = Vector2(1, -7)

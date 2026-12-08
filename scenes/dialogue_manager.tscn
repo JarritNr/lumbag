@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://cdxuqjrukbt03"]
+
+[ext_resource type="FontFile" uid="uid://brdgpbtlxu3go" path="res://assets/fonts/RomanAntique.ttf" id="1_jbixp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_516v5"]
+font = ExtResource("1_jbixp")
+font_size = 32
+
+[node name="DialogueManager" type="CanvasLayer"]
+process_mode = 3
+
+[node name="DialogueBox" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -223.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="DialogueBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.505882)
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueText" type="Label" parent="DialogueBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "sampletext"
+label_settings = SubResource("LabelSettings_516v5")
+autowrap_mode = 3
