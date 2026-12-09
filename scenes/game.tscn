@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://44nwphu4grms"]
+[gd_scene load_steps=21 format=3 uid="uid://44nwphu4grms"]
 
 [ext_resource type="Texture2D" uid="uid://cfkpnedqr5f3b" path="res://assets/environment/Beach_Tile.png" id="1_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://fon80amvddeo" path="res://scenes/player.tscn" id="1_uwrxv"]
@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://ity12xnktp26" path="res://scenes/ItemWorld.tscn" id="9_vtaks"]
 [ext_resource type="Resource" uid="uid://c0cc6u3berd4t" path="res://resources/items/wood.tres" id="10_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://psuqw764sb64" path="res://scenes/inventory_ui.tscn" id="11_kvpfn"]
-[ext_resource type="PackedScene" uid="uid://cdxuqjrukbt03" path="res://scenes/dialogue_manager.tscn" id="12_kvuet"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kvuet"]
 texture = ExtResource("1_u5sy4")
@@ -231,8 +230,6 @@ data = ExtResource("10_kvpfn")
 position = Vector2(41, -57)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
-
-[node name="DialogueManager" parent="." instance=ExtResource("12_kvuet")]
 
 [node name="IngameUI" type="CanvasLayer" parent="."]
 
