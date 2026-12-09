@@ -1,7 +1,7 @@
 [gd_scene load_steps=45 format=3 uid="uid://bqm45mn6pwtm4"]
 
 [ext_resource type="Script" uid="uid://dfg14kcyttm5f" path="res://scripts/Npc.cs" id="1_abqhh"]
-[ext_resource type="Texture2D" uid="uid://cr7o7yjyp54ev" path="res://assets/snört.png" id="1_ideak"]
+[ext_resource type="Texture2D" uid="uid://cr7o7yjyp54ev" path="res://assets/characters/snört.png" id="1_ideak"]
 [ext_resource type="Script" uid="uid://cine13qxr5gen" path="res://scripts/PatrolComponent.cs" id="4_tl2vt"]
 [ext_resource type="Script" uid="uid://cv7var8lwmuq8" path="res://scripts/FollowComponent.cs" id="5_hwkja"]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cr7o7yjyp54ev"
-path="res://.godot/imported/snört.png-bef7a6701c7db29ec17491657c42a0a8.ctex"
+path="res://.godot/imported/snört.png-3939d27adf68c14a2e915793f975917b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/snört.png"
-dest_files=["res://.godot/imported/snört.png-bef7a6701c7db29ec17491657c42a0a8.ctex"]
+source_file="res://assets/characters/snört.png"
+dest_files=["res://.godot/imported/snört.png-3939d27adf68c14a2e915793f975917b.ctex"]
 
 [params]
 

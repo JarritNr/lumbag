@@ -42,8 +42,12 @@ public partial class FollowComponent : Node
     public void _on_area_2d_body_exited(Node2D body){
         if (!IsProcessing() && !IsPhysicsProcessing()) return;
         if (body == _playerRef){
-            _playerRef = null;
+            if(_parent != null) _parent.Velocity = Vector2.Zero;
+            
+            _currentAnimationState = "idle";
+            UpdateFacingDirection(_currentAnimationState);
             _playerNearby = false;
+            _playerRef = null;
         }
     }
 

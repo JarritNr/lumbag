@@ -1,6 +1,6 @@
 [gd_scene load_steps=43 format=3 uid="uid://fon80amvddeo"]
 
-[ext_resource type="Texture2D" uid="uid://do4o2gwf3l0u" path="res://assets/Player.png" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://do4o2gwf3l0u" path="res://assets/characters/Player.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://bym8ptmyi3r64" path="res://scripts/Player.cs" id="1_g2els"]
 [ext_resource type="Script" uid="uid://cr6fbro0nsnlo" path="res://scripts/Inventory.cs" id="3_qhqgy"]
 
