@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://44nwphu4grms"]
+[gd_scene load_steps=24 format=3 uid="uid://44nwphu4grms"]
 
 [ext_resource type="Texture2D" uid="uid://cfkpnedqr5f3b" path="res://assets/environment/Beach_Tile.png" id="1_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://fon80amvddeo" path="res://scenes/player.tscn" id="1_uwrxv"]
@@ -8,12 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://cyctdpc8w31wh" path="res://scenes/dog.tscn" id="4_ir15t"]
 [ext_resource type="PackedScene" uid="uid://r3ixc7b55n2d" path="res://scenes/market_stand.tscn" id="4_trtic"]
 [ext_resource type="Texture2D" uid="uid://cv5u0d38f6nos" path="res://assets/environment/Path_Tile.png" id="4_vtaks"]
+[ext_resource type="Resource" uid="uid://cri3dvtu416pj" path="res://dialogue/dog.dialogue" id="5_ir15t"]
 [ext_resource type="Texture2D" uid="uid://i062fpt1gnls" path="res://assets/environment/Water_Middle.png" id="5_kvpfn"]
 [ext_resource type="Texture2D" uid="uid://m8rdg4er04j" path="res://assets/environment/Water_Tile.png" id="6_dinhu"]
 [ext_resource type="PackedScene" uid="uid://hxww4owqmhpi" path="res://scenes/stone.tscn" id="8_gee14"]
 [ext_resource type="PackedScene" uid="uid://ity12xnktp26" path="res://scenes/ItemWorld.tscn" id="9_vtaks"]
 [ext_resource type="Resource" uid="uid://c0cc6u3berd4t" path="res://resources/items/wood.tres" id="10_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://psuqw764sb64" path="res://scenes/inventory_ui.tscn" id="11_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://c81jykh8xjxtx" path="res://Balloon.tscn" id="16_ca42v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kvuet"]
 texture = ExtResource("1_u5sy4")
@@ -162,6 +164,10 @@ position = Vector2(-120, -51)
 [node name="dog" parent="Y-sorted" instance=ExtResource("4_ir15t")]
 position = Vector2(93, -14)
 
+[node name="DialogueInteractable" parent="Y-sorted/dog" index="2"]
+DialogueResource = ExtResource("5_ir15t")
+StartTitle = "dog"
+
 [node name="market stand" parent="Y-sorted" instance=ExtResource("4_trtic")]
 position = Vector2(129, -11)
 
@@ -225,17 +231,8 @@ position = Vector2(-30, -74)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
 
-[node name="Holz11" parent="collectable Items" instance=ExtResource("9_vtaks")]
-position = Vector2(16, -76)
-scale = Vector2(0.5, 0.5)
-data = ExtResource("10_kvpfn")
-
-[node name="Holz12" parent="collectable Items" instance=ExtResource("9_vtaks")]
-position = Vector2(41, -57)
-scale = Vector2(0.5, 0.5)
-data = ExtResource("10_kvpfn")
-
 [node name="IngameUI" type="CanvasLayer" parent="."]
+process_mode = 3
 
 [node name="InventoryUI" parent="IngameUI" node_paths=PackedStringArray("player") instance=ExtResource("11_kvpfn")]
 offset_left = 245.0
@@ -245,5 +242,9 @@ offset_bottom = 580.0
 scale = Vector2(2, 2)
 player = NodePath("../../Y-sorted/player")
 
+[node name="ExampleBalloon" parent="." instance=ExtResource("16_ca42v")]
+process_mode = 3
+
 [editable path="Y-sorted/Snoert"]
 [editable path="Y-sorted/Snoert_follower"]
+[editable path="Y-sorted/dog"]

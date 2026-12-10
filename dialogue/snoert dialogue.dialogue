@@ -1,0 +1,10 @@
+~ snoert_shop
+Snört: Willkommen an meinem Stand! Was darf's sein?
+- Smalltalk
+	Snört: Die Wachen am Hafen sind heute nervös. Irgendwas liegt in der Luft...
+	=> snoert_shop
+- Shop öffnen
+	do open_shop()
+	=> END
+- Verlassen
+	=> END

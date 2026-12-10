@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://cyctdpc8w31wh"]
+[gd_scene load_steps=7 format=3 uid="uid://cyctdpc8w31wh"]
 
 [ext_resource type="Texture2D" uid="uid://7rou5axu2shf" path="res://assets/characters/dog.png" id="1_on80e"]
+[ext_resource type="PackedScene" uid="uid://b56j7cjgoc0l4" path="res://scenes/dialogue_interactable.tscn" id="2_vwjdu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vwjdu"]
 atlas = ExtResource("1_on80e")
@@ -40,3 +41,7 @@ frame_progress = 0.194591
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(-3, 4.5)
 shape = SubResource("RectangleShape2D_on80e")
+
+[node name="DialogueInteractable" parent="." instance=ExtResource("2_vwjdu")]
+process_mode = 3
+position = Vector2(-3, 15)

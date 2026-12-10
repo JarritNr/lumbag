@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://b56j7cjgoc0l4"]
+
+[ext_resource type="Script" uid="uid://cb7rxg3bgkqy2" path="res://scripts/DialogueInteractable.cs" id="1_x0h4t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fr7hp"]
+radius = 6.0
+
+[node name="DialogueInteractable" type="Area2D"]
+script = ExtResource("1_x0h4t")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_fr7hp")
+debug_color = Color(0, 0.6, 0.701961, 0.054902)

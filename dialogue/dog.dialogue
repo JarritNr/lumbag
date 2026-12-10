@@ -1,0 +1,7 @@
+~ dog
+Player: What should I do with the Dog?
+- pet
+	Player: *the dog looks happy*
+	=> END
+- Don't pet
+	=> END
