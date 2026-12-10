@@ -160,6 +160,8 @@ moveToPlayer = false
 
 [node name="Snoert_follower" parent="Y-sorted" instance=ExtResource("3_dinhu")]
 position = Vector2(-120, -51)
+collision_layer = 2
+collision_mask = 2
 
 [node name="dog" parent="Y-sorted" instance=ExtResource("4_ir15t")]
 position = Vector2(93, -14)

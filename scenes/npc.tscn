@@ -304,6 +304,7 @@ script = ExtResource("1_abqhh")
 CurrentMode = 1
 
 [node name="collision" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_7n8xq")
 

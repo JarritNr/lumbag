@@ -94,7 +94,7 @@ public partial class DialogueInteractable : Area2D
 		_dialogueActive = true;
 		HidePrompt();
 		GD.Print(ProcessMode);
-		// todo: Spielerbewegung hier sperren
+		if(_player is Player playerScript) playerScript._playerMovementEnabled = false;
 	}
 
 	private void OnDialogueEnded(Resource dialogueResource)
@@ -102,7 +102,7 @@ public partial class DialogueInteractable : Area2D
 		if (DialogueResource != null && dialogueResource != DialogueResource) return;
 
 		_dialogueActive = false;
-		// todo: Spielerbewegung hier wieder freigeben
+		if(_player is Player playerScript) playerScript._playerMovementEnabled = true;
 		if (_playerNearby && _talkPrompt != null)
 		{
 			_talkPrompt.Visible = true;
