@@ -8,6 +8,7 @@ public partial class Player : CharacterBody2D
     [Export] public AnimatedSprite2D _playerSprite;
 
     private Inventory _inventory;
+    public bool _playerMovementEnabled = true;
 
     public override void _Ready()
     {
@@ -16,10 +17,13 @@ public partial class Player : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
-        Vector2 InputDirection = Input.GetVector("left", "right", "up", "down");
-        Velocity = InputDirection * Speed;
-        MoveAndSlide();
-        update_animation(InputDirection);
+        if(_playerMovementEnabled){
+            Vector2 InputDirection = Input.GetVector("left", "right", "up", "down");
+            Velocity = InputDirection * Speed;
+            MoveAndSlide();
+            update_animation(InputDirection);
+        }
+        
     }
 
     public void update_animation(Vector2 direction)
