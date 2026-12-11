@@ -163,6 +163,9 @@ position = Vector2(-120, -51)
 collision_layer = 2
 collision_mask = 2
 
+[node name="FollowComponent" parent="Y-sorted/Snoert_follower" index="3" unique_id=2101265096]
+moveSpeed = 75.0
+
 [node name="dog" parent="Y-sorted" unique_id=1730075782 instance=ExtResource("4_ir15t")]
 position = Vector2(93, -14)
 
@@ -173,70 +176,60 @@ position = Vector2(129, -11)
 
 [node name="Holz" parent="Y-sorted/collectables" unique_id=1158964995 instance=ExtResource("9_vtaks")]
 z_index = 0
-y_sort_enabled = true
 position = Vector2(66, 16)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
 
 [node name="Holz2" parent="Y-sorted/collectables" unique_id=2013347719 instance=ExtResource("9_vtaks")]
 z_index = 0
-y_sort_enabled = true
 position = Vector2(111, 23)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
 
 [node name="Holz3" parent="Y-sorted/collectables" unique_id=290297058 instance=ExtResource("9_vtaks")]
 z_index = 0
-y_sort_enabled = true
 position = Vector2(58, 50)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
 
 [node name="Holz4" parent="Y-sorted/collectables" unique_id=1117965707 instance=ExtResource("9_vtaks")]
 z_index = 0
-y_sort_enabled = true
 position = Vector2(-46, 89)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
 
 [node name="Holz5" parent="Y-sorted/collectables" unique_id=122045017 instance=ExtResource("9_vtaks")]
 z_index = 0
-y_sort_enabled = true
 position = Vector2(-96, 56)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
 
 [node name="Holz6" parent="Y-sorted/collectables" unique_id=1182990518 instance=ExtResource("9_vtaks")]
 z_index = 0
-y_sort_enabled = true
 position = Vector2(-105, 28)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
 
 [node name="Holz7" parent="Y-sorted/collectables" unique_id=199402901 instance=ExtResource("9_vtaks")]
 z_index = 0
-y_sort_enabled = true
 position = Vector2(-102, 3)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
 
 [node name="Holz8" parent="Y-sorted/collectables" unique_id=1902523850 instance=ExtResource("9_vtaks")]
 z_index = 0
-y_sort_enabled = true
 position = Vector2(-96, -18)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
 
 [node name="Holz9" parent="Y-sorted/collectables" unique_id=965002072 instance=ExtResource("9_vtaks")]
 z_index = 0
-y_sort_enabled = true
 position = Vector2(-80, -49)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
 
 [node name="Holz10" parent="Y-sorted/collectables" unique_id=1885450856 instance=ExtResource("9_vtaks")]
 z_index = 0
-y_sort_enabled = true
 position = Vector2(-30, -74)
 scale = Vector2(0.5, 0.5)
 data = ExtResource("10_kvpfn")
