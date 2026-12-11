@@ -148,9 +148,13 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="Snoert" parent="Y-sorted" unique_id=2028970801 instance=ExtResource("3_dinhu")]
-position = Vector2(126, -11)
+position = Vector2(127, -13)
 collision_layer = 2
 collision_mask = 2
+
+[node name="collision" parent="Y-sorted/Snoert" index="0" unique_id=1366849017]
+visible = true
+disabled = true
 
 [node name="PatrolComponent" parent="Y-sorted/Snoert" index="2" unique_id=56005144]
 patrolPointsConfig = PackedVector3Array(16.285, -8.075, 1.905, -10.31, 5.62, 3.61)
@@ -164,13 +168,13 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="FollowComponent" parent="Y-sorted/Snoert_follower" index="3" unique_id=2101265096]
-moveSpeed = 75.0
+moveSpeed = 70.0
 
 [node name="dog" parent="Y-sorted" unique_id=1730075782 instance=ExtResource("4_ir15t")]
-position = Vector2(93, -14)
+position = Vector2(94, -8)
 
 [node name="market stand" parent="Y-sorted" unique_id=1716495755 instance=ExtResource("4_trtic")]
-position = Vector2(129, -11)
+position = Vector2(127, -6)
 
 [node name="collectables" type="Node" parent="Y-sorted" unique_id=974594895]
 
