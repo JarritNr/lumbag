@@ -1,0 +1,6 @@
+- snört sieht immernoch aus wie ein verfickter Hund
+- schönere Holztextur
+- Holz stapelbar machen 
+- moneeten
+- shop interface (einfaches Menü ohne Items reicht erstmal)
+- custom Textbox
