@@ -1,10 +1,14 @@
 ~ snoert_shop
-Snört: Willkommen an meinem Stand! Was darf's sein?
+Snört: Hello, and welcome to my shop
+~ loop
+Snört: How can I help you?
 - Smalltalk
-	Snört: Die Wachen am Hafen sind heute nervös. Irgendwas liegt in der Luft...
-	=> snoert_shop
-- Shop öffnen
-	do open_shop()
+	Snört: Have you met my dog already?
+	Snört: Feel free to pet him if you want. He loves it!
+	=> loop
+- open shop
+	Snört: There isn't much to offer for now. Please come back later.
+	do Shop.open_shop()
 	=> END
-- Verlassen
+- leave
 	=> END

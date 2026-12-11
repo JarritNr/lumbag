@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://c0cc6u3berd4t" path="res://resources/items/wood.tres" id="10_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://psuqw764sb64" path="res://scenes/inventory_ui.tscn" id="11_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://b16pjoxm07ha5" path="res://scenes/Balloon.tscn" id="15_ir15t"]
+[ext_resource type="Script" uid="uid://bcjki2wh0bxky" path="res://scripts/Shop.cs" id="16_ca42v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kvuet"]
 texture = ExtResource("1_u5sy4")
@@ -218,6 +219,9 @@ offset_bottom = 554.0002
 scale = Vector2(2, 2)
 player = NodePath("../../Y-sorted/player")
 
-[node name="ExampleBalloon" parent="." unique_id=615431052 instance=ExtResource("15_ir15t")]
+[node name="DialogueWindow" parent="." unique_id=615431052 instance=ExtResource("15_ir15t")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=478087970]
+script = ExtResource("16_ca42v")
 
 [editable path="Y-sorted/NPC"]

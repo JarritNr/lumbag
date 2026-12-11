@@ -19,12 +19,12 @@ public partial class Inventory : Node
             if(_slots[i] == null)
             {
                 _slots[i] = item;
-                GD.Print($"{i}: {item.Name}");
+                //GD.Print($"{i}: {item.Name}");
                 EmitSignal(SignalName.InventoryChanged);
                 return true;
             }
         }
-        //inventar voll
+        //inventory full
         return false;
     }
     public ItemData[] GetSlots()
