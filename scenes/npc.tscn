@@ -321,7 +321,7 @@ moveSpeed = 100.0
 
 [node name="FollowComponent" type="Node" parent="." unique_id=2101265096]
 script = ExtResource("5_hwkja")
-moveSpeed = 100.0
+moveSpeed = 75.0
 startAnimation = "idle_s"
 flippedAtStart = true
 

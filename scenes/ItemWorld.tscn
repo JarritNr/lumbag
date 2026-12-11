@@ -6,7 +6,6 @@
 radius = 6.0
 
 [node name="ItemWorld" type="Area2D" unique_id=505662118]
-z_index = 1
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_d45ue")

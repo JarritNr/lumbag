@@ -139,7 +139,10 @@ position_smoothing_speed = 8.0
 
 [node name="NPC" parent="Y-sorted" unique_id=1697590468 instance=ExtResource("3_dinhu")]
 y_sort_enabled = false
-position = Vector2(-70, 0)
+position = Vector2(-37, -6)
+
+[node name="FollowComponent" parent="Y-sorted/NPC" index="3" unique_id=2101265096]
+moveToPlayer = false
 
 [node name="market stand" parent="Y-sorted" unique_id=1561336468 instance=ExtResource("4_trtic")]
 position = Vector2(-37, 0)
@@ -148,8 +151,51 @@ position = Vector2(-37, 0)
 position = Vector2(-3, 0)
 
 [node name="dog" parent="Y-sorted" unique_id=825693171 instance=ExtResource("4_ir15t")]
-y_sort_enabled = false
 position = Vector2(17, 0)
+
+[node name="Collectibles" type="Node2D" parent="Y-sorted" unique_id=1766531409]
+z_index = -1
+y_sort_enabled = true
+
+[node name="Wood" parent="Y-sorted/Collectibles" unique_id=505662118 instance=ExtResource("9_vtaks")]
+position = Vector2(-161, 44)
+data = ExtResource("10_kvpfn")
+
+[node name="Wood2" parent="Y-sorted/Collectibles" unique_id=184673244 instance=ExtResource("9_vtaks")]
+position = Vector2(-158, 45)
+data = ExtResource("10_kvpfn")
+
+[node name="Wood3" parent="Y-sorted/Collectibles" unique_id=31468654 instance=ExtResource("9_vtaks")]
+position = Vector2(-153, 47)
+data = ExtResource("10_kvpfn")
+
+[node name="Wood4" parent="Y-sorted/Collectibles" unique_id=1016797799 instance=ExtResource("9_vtaks")]
+position = Vector2(-155, 50)
+data = ExtResource("10_kvpfn")
+
+[node name="Wood5" parent="Y-sorted/Collectibles" unique_id=539197373 instance=ExtResource("9_vtaks")]
+position = Vector2(-160, 53)
+data = ExtResource("10_kvpfn")
+
+[node name="Wood6" parent="Y-sorted/Collectibles" unique_id=866722090 instance=ExtResource("9_vtaks")]
+position = Vector2(-167, 51)
+data = ExtResource("10_kvpfn")
+
+[node name="Wood7" parent="Y-sorted/Collectibles" unique_id=1461529741 instance=ExtResource("9_vtaks")]
+position = Vector2(-167, 46)
+data = ExtResource("10_kvpfn")
+
+[node name="Wood8" parent="Y-sorted/Collectibles" unique_id=816559762 instance=ExtResource("9_vtaks")]
+position = Vector2(-167, 42)
+data = ExtResource("10_kvpfn")
+
+[node name="Wood9" parent="Y-sorted/Collectibles" unique_id=2095584678 instance=ExtResource("9_vtaks")]
+position = Vector2(-166, 37)
+data = ExtResource("10_kvpfn")
+
+[node name="Wood10" parent="Y-sorted/Collectibles" unique_id=16013482 instance=ExtResource("9_vtaks")]
+position = Vector2(-153, 35)
+data = ExtResource("10_kvpfn")
 
 [node name="environment" type="Node" parent="." unique_id=1444419445]
 
@@ -173,56 +219,5 @@ scale = Vector2(2, 2)
 player = NodePath("../../Y-sorted/player")
 
 [node name="ExampleBalloon" parent="." unique_id=615431052 instance=ExtResource("15_ir15t")]
-visible = false
 
-[node name="collectables" type="Node" parent="." unique_id=974594895]
-
-[node name="Holz" parent="collectables" unique_id=1158964995 instance=ExtResource("9_vtaks")]
-z_index = 0
-position = Vector2(66, 16)
-data = ExtResource("10_kvpfn")
-
-[node name="Holz2" parent="collectables" unique_id=2013347719 instance=ExtResource("9_vtaks")]
-z_index = 0
-position = Vector2(111, 23)
-data = ExtResource("10_kvpfn")
-
-[node name="Holz3" parent="collectables" unique_id=290297058 instance=ExtResource("9_vtaks")]
-z_index = 0
-position = Vector2(58, 50)
-data = ExtResource("10_kvpfn")
-
-[node name="Holz4" parent="collectables" unique_id=1117965707 instance=ExtResource("9_vtaks")]
-z_index = 0
-position = Vector2(-46, 89)
-data = ExtResource("10_kvpfn")
-
-[node name="Holz5" parent="collectables" unique_id=122045017 instance=ExtResource("9_vtaks")]
-z_index = 0
-position = Vector2(-96, 56)
-data = ExtResource("10_kvpfn")
-
-[node name="Holz6" parent="collectables" unique_id=1182990518 instance=ExtResource("9_vtaks")]
-z_index = 0
-position = Vector2(-105, 28)
-data = ExtResource("10_kvpfn")
-
-[node name="Holz7" parent="collectables" unique_id=199402901 instance=ExtResource("9_vtaks")]
-z_index = 0
-position = Vector2(-102, 3)
-data = ExtResource("10_kvpfn")
-
-[node name="Holz8" parent="collectables" unique_id=1902523850 instance=ExtResource("9_vtaks")]
-z_index = 0
-position = Vector2(-96, -18)
-data = ExtResource("10_kvpfn")
-
-[node name="Holz9" parent="collectables" unique_id=965002072 instance=ExtResource("9_vtaks")]
-z_index = 0
-position = Vector2(-80, -49)
-data = ExtResource("10_kvpfn")
-
-[node name="Holz10" parent="collectables" unique_id=1885450856 instance=ExtResource("9_vtaks")]
-z_index = 0
-position = Vector2(-30, -74)
-data = ExtResource("10_kvpfn")
+[editable path="Y-sorted/NPC"]

@@ -33,7 +33,6 @@ size = Vector2(20, 6.5)
 size = Vector2(20, 5.5)
 
 [node name="dog" type="Node2D" unique_id=825693171]
-y_sort_enabled = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1547680980]
 position = Vector2(4, -9)
