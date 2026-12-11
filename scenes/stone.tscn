@@ -14,9 +14,10 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=2056475411]
+position = Vector2(0, -4)
 texture = SubResource("AtlasTexture_tuldt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1105678355]
 y_sort_enabled = true
-position = Vector2(-1, 0)
+position = Vector2(-1, -4)
 shape = SubResource("RectangleShape2D_f651v")

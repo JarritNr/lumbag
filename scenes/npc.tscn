@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cv7var8lwmuq8" path="res://scripts/FollowComponent.cs" id="5_hwkja"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7n8xq"]
-radius = 5.0
+radius = 4.137931
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xxcha"]
 load_path = "res://.godot/imported/snört.png-bef7a6701c7db29ec17491657c42a0a8.ctex"
@@ -300,12 +300,13 @@ animations = [{
 radius = 89.0225
 
 [node name="NPC" type="CharacterBody2D" unique_id=1697590468]
+y_sort_enabled = true
 script = ExtResource("1_abqhh")
 CurrentMode = 1
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=1366849017]
-visible = false
 position = Vector2(0, -4)
+scale = Vector2(0.725, 0.725)
 shape = SubResource("CircleShape2D_7n8xq")
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1641315995]
