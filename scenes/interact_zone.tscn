@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://drknjwcxpyx8i"]
+
+[ext_resource type="Script" uid="uid://6dd6gwql4vdr" path="res://scripts/InteractZone.cs" id="1_ojury"]
+[ext_resource type="Script" uid="uid://cqcur1rm7433g" path="res://addons/dialogue_manager/nodes/actionable/dialogue_actionable_2d.gd" id="2_l262o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qjqk5"]
+radius = 2.0
+
+[node name="InteractZone" type="Node2D" unique_id=2035199078]
+script = ExtResource("1_ojury")
+
+[node name="DialogueActionable2D" type="Area2D" parent="." unique_id=525465966]
+script = ExtResource("2_l262o")
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DialogueActionable2D" unique_id=364933684]
+shape = SubResource("CircleShape2D_qjqk5")

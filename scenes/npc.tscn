@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3 uid="uid://bqm45mn6pwtm4"]
+[gd_scene format=3 uid="uid://bqm45mn6pwtm4"]
 
 [ext_resource type="Script" uid="uid://dfg14kcyttm5f" path="res://scripts/Npc.cs" id="1_abqhh"]
 [ext_resource type="Texture2D" uid="uid://cr7o7yjyp54ev" path="res://assets/characters/snört.png" id="1_ideak"]
@@ -176,7 +176,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_slxoh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_d",
 "speed": 5.0
 }, {
@@ -199,7 +199,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cgete")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_s",
 "speed": 5.0
 }, {
@@ -222,7 +222,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wnt0c")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_u",
 "speed": 5.0
 }, {
@@ -245,7 +245,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8d7p2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_d",
 "speed": 10.0
 }, {
@@ -268,7 +268,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_l0tg3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_s",
 "speed": 10.0
 }, {
@@ -291,7 +291,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_m76c1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_u",
 "speed": 10.0
 }]
@@ -299,34 +299,34 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_rv78h"]
 radius = 89.0225
 
-[node name="NPC" type="CharacterBody2D"]
+[node name="NPC" type="CharacterBody2D" unique_id=1697590468]
 script = ExtResource("1_abqhh")
 CurrentMode = 1
 
-[node name="collision" type="CollisionShape2D" parent="."]
+[node name="collision" type="CollisionShape2D" parent="." unique_id=1366849017]
 visible = false
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_7n8xq")
 
-[node name="sprite" type="AnimatedSprite2D" parent="."]
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1641315995]
 position = Vector2(1, -7)
 sprite_frames = SubResource("SpriteFrames_4y1uw")
 animation = &"idle_d"
 autoplay = "idle_d"
 
-[node name="PatrolComponent" type="Node" parent="."]
+[node name="PatrolComponent" type="Node" parent="." unique_id=56005144]
 script = ExtResource("4_tl2vt")
 moveSpeed = 100.0
 
-[node name="FollowComponent" type="Node" parent="."]
+[node name="FollowComponent" type="Node" parent="." unique_id=2101265096]
 script = ExtResource("5_hwkja")
 moveSpeed = 100.0
 startAnimation = "idle_s"
 flippedAtStart = true
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1173483]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=948816745]
 shape = SubResource("CircleShape2D_rv78h")
 
 [connection signal="body_entered" from="Area2D" to="FollowComponent" method="_on_area_2d_body_entered"]

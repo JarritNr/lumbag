@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dpb0aaexm2r5p"]
+[gd_scene format=3 uid="uid://dpb0aaexm2r5p"]
 
 [ext_resource type="Script" uid="uid://76yqv72ou7ma" path="res://scripts/InventorySlotUi.cs" id="1_dxvxp"]
 [ext_resource type="Texture2D" uid="uid://cjuuwls0d2mnc" path="res://assets/inventory_slot.png" id="2_bxqf6"]
 
-[node name="InventorySlotUI" type="PanelContainer"]
+[node name="InventorySlotUI" type="PanelContainer" unique_id=1493889452]
 texture_filter = 1
 texture_repeat = 1
 custom_minimum_size = Vector2(34, 34)
@@ -11,14 +11,14 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_dxvxp")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=1661257640]
 texture_filter = 1
 texture_repeat = 1
 custom_minimum_size = Vector2(34, 34)
 layout_mode = 2
 texture = ExtResource("2_bxqf6")
 
-[node name="ItemIcon" type="TextureRect" parent="."]
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=1676252304]
 texture_filter = 1
 texture_repeat = 1
 custom_minimum_size = Vector2(30, 30)

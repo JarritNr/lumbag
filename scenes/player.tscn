@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://fon80amvddeo"]
+[gd_scene format=3 uid="uid://fon80amvddeo"]
 
 [ext_resource type="Texture2D" uid="uid://do4o2gwf3l0u" path="res://assets/characters/Player.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://bym8ptmyi3r64" path="res://scripts/Player.cs" id="1_g2els"]
@@ -170,7 +170,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fjrip")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_d",
 "speed": 6.0
 }, {
@@ -193,7 +193,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wnwbv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_s",
 "speed": 6.0
 }, {
@@ -216,7 +216,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hax0n")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_u",
 "speed": 6.0
 }, {
@@ -239,7 +239,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jej6c")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_d",
 "speed": 10.0
 }, {
@@ -262,7 +262,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4r5pv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_s",
 "speed": 10.0
 }, {
@@ -285,7 +285,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ke2ow")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_u",
 "speed": 10.0
 }]
@@ -296,33 +296,34 @@ radius = 3.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_qhqgy"]
 radius = 15.0
 
-[node name="player" type="CharacterBody2D" node_paths=PackedStringArray("_playerSprite")]
+[node name="player" type="CharacterBody2D" unique_id=1038495848 node_paths=PackedStringArray("_playerSprite", "TalkPrompt")]
 y_sort_enabled = true
 script = ExtResource("1_g2els")
 _playerSprite = NodePath("player_sprite")
+TalkPrompt = NodePath("talkPrompt")
 
-[node name="player_sprite" type="AnimatedSprite2D" parent="."]
+[node name="player_sprite" type="AnimatedSprite2D" parent="." unique_id=876059406]
 position = Vector2(1, -7)
 sprite_frames = SubResource("SpriteFrames_smehm")
 animation = &"walk_d"
 autoplay = "idle_d"
 
-[node name="collider" type="CollisionShape2D" parent="."]
+[node name="collider" type="CollisionShape2D" parent="." unique_id=1801564054]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_ur7pv")
 
-[node name="Inventory" type="Node" parent="."]
+[node name="Inventory" type="Node" parent="." unique_id=1751193525]
 script = ExtResource("3_qhqgy")
 
-[node name="yoink" type="Area2D" parent="."]
+[node name="yoink" type="Area2D" parent="." unique_id=504549890]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="yoink"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="yoink" unique_id=1289173229]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_qhqgy")
 
-[node name="talkPrompt" type="Sprite2D" parent="."]
+[node name="talkPrompt" type="Sprite2D" parent="." unique_id=437020325]
 visible = false
 z_index = 10
 position = Vector2(0, -28)

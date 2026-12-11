@@ -1,279 +1,14 @@
-[gd_scene load_steps=9 format=3 uid="uid://7j4klmrqpx51"]
+[gd_scene format=3 uid="uid://b16pjoxm07ha5"]
 
-[ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_a8ve6"]
-[ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="3_72ixx"]
-
-[sub_resource type="CSharpScript" id="CSharpScript_8ho8b"]
-script/source = "using Godot;
-using Godot.Collections;
-
-namespace DialogueManagerRuntime
-{
-  public partial class DialogueBalloon : CanvasLayer
-  {
-    [Export] public Resource DialogueResource;
-    [Export] public string StartFromTitle = \"\";
-    [Export] public bool AutoStart = false;
-    [Export] public string NextAction = \"ui_accept\";
-    [Export] public string SkipAction = \"ui_cancel\";
-
-
-    Control balloon;
-    RichTextLabel characterLabel;
-    RichTextLabel dialogueLabel;
-    VBoxContainer responsesMenu;
-    Polygon2D progress;
-
-    Array<Variant> temporaryGameStates = new Array<Variant>();
-    bool isWaitingForInput = false;
-    bool willHideBalloon = false;
-
-    DialogueLine dialogueLine;
-    DialogueLine DialogueLine
-    {
-      get => dialogueLine;
-      set
-      {
-        // Dialogue has finished so close the balloon
-        if (value == null)
-        {
-          if (Owner == null)
-          {
-            QueueFree();
-          }
-          else
-          {
-            Hide();
-          }
-          return;
-        }
-
-        dialogueLine = value;
-        ApplyDialogueLine();
-      }
-    }
-
-    Timer MutationCooldown = new Timer();
-
-
-    public override void _Ready()
-    {
-      balloon = GetNode<Control>(\"%Balloon\");
-      characterLabel = GetNode<RichTextLabel>(\"%CharacterLabel\");
-      dialogueLabel = GetNode<RichTextLabel>(\"%DialogueLabel\");
-      responsesMenu = GetNode<VBoxContainer>(\"%ResponsesMenu\");
-      progress = GetNode<Polygon2D>(\"%Progress\");
-
-      balloon.Hide();
-
-      balloon.GuiInput += (@event) =>
-      {
-        if ((bool)dialogueLabel.Get(\"is_typing\"))
-        {
-          bool mouseWasClicked = @event is InputEventMouseButton && (@event as InputEventMouseButton).ButtonIndex == MouseButton.Left && @event.IsPressed();
-          bool skipButtonWasPressed = @event.IsActionPressed(SkipAction);
-          if (mouseWasClicked || skipButtonWasPressed)
-          {
-            GetViewport().SetInputAsHandled();
-            dialogueLabel.Call(\"skip_typing\");
-            return;
-          }
-        }
-
-        if (!isWaitingForInput) return;
-        if (dialogueLine.Responses.Count > 0) return;
-
-        GetViewport().SetInputAsHandled();
-
-        if (@event is InputEventMouseButton && @event.IsPressed() && (@event as InputEventMouseButton).ButtonIndex == MouseButton.Left)
-        {
-          Next(dialogueLine.NextId);
-        }
-        else if (@event.IsActionPressed(NextAction) && GetViewport().GuiGetFocusOwner() == balloon)
-        {
-          Next(dialogueLine.NextId);
-        }
-      };
-
-      if (string.IsNullOrEmpty((string)responsesMenu.Get(\"next_action\")))
-      {
-        responsesMenu.Set(\"next_action\", NextAction);
-      }
-      responsesMenu.Connect(\"response_selected\", Callable.From((DialogueResponse response) =>
-      {
-        Next(response.NextId);
-      }));
-
-
-      // Hide the balloon when a mutation is running
-      MutationCooldown.Timeout += () =>
-      {
-        if (willHideBalloon)
-        {
-          willHideBalloon = false;
-          balloon.Hide();
-        }
-      };
-      AddChild(MutationCooldown);
-
-      DialogueManager.Mutated += OnMutated;
-
-      if (AutoStart)
-      {
-        if (!IsInstanceValid(DialogueResource))
-        {
-          throw new System.Exception(DialogueManager.GetErrorMessage(143));
-        }
-        Start();
-      }
-    }
-
-
-    public override void _ExitTree()
-    {
-      DialogueManager.Mutated -= OnMutated;
-    }
-
-
-    public override void _UnhandledInput(InputEvent @event)
-    {
-      // Only the balloon is allowed to handle input while it's showing
-      GetViewport().SetInputAsHandled();
-    }
-
-
-    public override async void _Notification(int what)
-    {
-      // Detect a change of locale and update the current dialogue line to show the new language
-      if (what == NotificationTranslationChanged && IsInstanceValid(dialogueLabel))
-      {
-        float visibleRatio = dialogueLabel.VisibleRatio;
-        DialogueLine = await DialogueManager.GetNextDialogueLine(DialogueResource, DialogueLine.Id, temporaryGameStates);
-        if (visibleRatio < 1.0f)
-        {
-          dialogueLabel.Call(\"skip_typing\");
-        }
-      }
-    }
-
-
-    public override void _Process(double delta)
-    {
-      base._Process(delta);
-
-      if (IsInstanceValid(dialogueLine))
-      {
-        progress.Visible = !(bool)dialogueLabel.Get(\"is_typing\") && dialogueLine.Responses.Count == 0 && !dialogueLine.HasTag(\"voice\");
-      }
-    }
-
-
-    public async void Start(Resource dialogueResource = null, string title = \"\", Array<Variant> extraGameStates = null)
-    {
-      temporaryGameStates = new Array<Variant> { this } + (extraGameStates ?? new Array<Variant>());
-      isWaitingForInput = false;
-
-      if (IsInstanceValid(dialogueResource))
-      {
-        DialogueResource = dialogueResource;
-      }
-      if (title != \"\")
-      {
-        StartFromTitle = title;
-      }
-
-      DialogueLine = await DialogueManager.GetNextDialogueLine(DialogueResource, StartFromTitle, temporaryGameStates);
-      Show();
-    }
-
-
-    public async void Next(string nextId)
-    {
-      DialogueLine = await DialogueManager.GetNextDialogueLine(DialogueResource, nextId, temporaryGameStates);
-    }
-
-
-    #region Helpers
-
-
-    private async void ApplyDialogueLine()
-    {
-      MutationCooldown.Stop();
-
-      isWaitingForInput = false;
-      balloon.FocusMode = Control.FocusModeEnum.All;
-      balloon.GrabFocus();
-
-      // Set up the character name
-      characterLabel.Visible = !string.IsNullOrEmpty(dialogueLine.Character);
-      characterLabel.Text = Tr(dialogueLine.Character, \"dialogue\");
-
-      // Set up the dialogue
-      dialogueLabel.Hide();
-      dialogueLabel.Set(\"dialogue_line\", dialogueLine);
-
-      // Set up the responses
-      responsesMenu.Hide();
-      responsesMenu.Set(\"responses\", dialogueLine.Responses);
-
-      // Type out the text
-      balloon.Show();
-      willHideBalloon = false;
-      dialogueLabel.Show();
-      if (!string.IsNullOrEmpty(dialogueLine.Text))
-      {
-        dialogueLabel.Call(\"type_out\");
-        await ToSignal(dialogueLabel, \"finished_typing\");
-      }
-
-      // Wait for input
-      if (dialogueLine.Responses.Count > 0)
-      {
-        balloon.FocusMode = Control.FocusModeEnum.None;
-        responsesMenu.Show();
-      }
-      else if (!string.IsNullOrEmpty(dialogueLine.Time))
-      {
-        float time = 0f;
-        if (!float.TryParse(dialogueLine.Time, out time))
-        {
-          time = dialogueLine.Text.Length * 0.02f;
-        }
-        await ToSignal(GetTree().CreateTimer(time), \"timeout\");
-        Next(dialogueLine.NextId);
-      }
-      else
-      {
-        isWaitingForInput = true;
-        balloon.FocusMode = Control.FocusModeEnum.All;
-        balloon.GrabFocus();
-      }
-    }
-
-
-    #endregion
-
-
-    #region signals
-
-
-    private void OnMutated(Dictionary mutation)
-    {
-      if (!(bool)mutation[\"is_inline\"])
-      {
-        isWaitingForInput = false;
-        willHideBalloon = true;
-        MutationCooldown.Start(0.1f);
-      }
-    }
-
-
-    #endregion
-  }
-}
-"
+[ext_resource type="Script" uid="uid://dty8bw4tfpfb" path="res://scenes/DialogueBalloon.cs" id="1_36de5"]
+[ext_resource type="PackedScene" uid="uid://c3qmxhslp0dl7" path="res://addons/dialogue_manager/nodes/dialogue_label/DialogueLabel.tscn" id="2_a8ve6"]
+[ext_resource type="Script" uid="uid://bf0gf4upyxj5l" path="res://addons/dialogue_manager/nodes/responses_menu/DialogueResponsesMenu.cs" id="3_72ixx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
 bg_color = Color(0, 0, 0, 1)
 border_width_left = 3
 border_width_top = 3
@@ -286,6 +21,10 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ri4m3"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
 bg_color = Color(0.121569, 0.121569, 0.121569, 1)
 border_width_left = 3
 border_width_top = 3
@@ -298,6 +37,10 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0njw"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
 bg_color = Color(0, 0, 0, 1)
 border_width_left = 3
 border_width_top = 3
@@ -332,15 +75,47 @@ MarginContainer/constants/margin_right = 30
 MarginContainer/constants/margin_top = 15
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_qkmqt")
 
-[node name="ExampleBalloon" type="CanvasLayer"]
-layer = 100
-script = SubResource("CSharpScript_8ho8b")
-StartFromTitle = null
-AutoStart = null
-NextAction = null
-SkipAction = null
+[sub_resource type="Animation" id="Animation_nlsx6"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Progress:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
 
-[node name="Balloon" type="Control" parent="."]
+[sub_resource type="Animation" id="Animation_qkmqt"]
+resource_name = "progress"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Progress:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.2, -0.0157438, -4, -0.2, 0.0112069, 0.25, 0, -4, -0.25, 0, 0.25, 0, 0, -0.2, 0.00299701, 0.25, 0),
+"times": PackedFloat32Array(0, 0.1, 0.5, 0.6, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1337t"]
+_data = {
+&"RESET": SubResource("Animation_nlsx6"),
+&"progress": SubResource("Animation_qkmqt")
+}
+
+[node name="ExampleBalloon" type="CanvasLayer" unique_id=615431052]
+layer = 100
+script = ExtResource("1_36de5")
+
+[node name="Balloon" type="Control" parent="." unique_id=197696518]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
@@ -350,7 +125,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_qq3yp")
 
-[node name="MarginContainer" type="MarginContainer" parent="Balloon"]
+[node name="MarginContainer" type="MarginContainer" parent="Balloon" unique_id=1192375565]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -360,22 +135,22 @@ offset_top = -219.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="PanelContainer" type="PanelContainer" parent="Balloon/MarginContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="Balloon/MarginContainer" unique_id=66397601]
 clip_children = 2
 layout_mode = 2
 mouse_filter = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Balloon/MarginContainer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="Balloon/MarginContainer/PanelContainer" unique_id=338276858]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer" unique_id=587923225]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=141270408]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1867683141]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.501961)
 layout_mode = 2
@@ -385,50 +160,46 @@ text = "Character"
 fit_content = true
 scroll_active = false
 
-[node name="DialogueLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" instance=ExtResource("2_a8ve6")]
+[node name="DialogueLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1739101537 instance=ExtResource("2_a8ve6")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 text = "Dialogue..."
 
-[node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer"]
+[node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=534060310]
 custom_minimum_size = Vector2(20, 10)
 layout_mode = 2
 size_flags_vertical = 8
 
-[node name="Progress" type="Polygon2D" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control"]
+[node name="Progress" type="Polygon2D" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=838836721]
 unique_name_in_owner = true
 polygon = PackedVector2Array(0, 0, 10, 10, 20, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control"]
-autoplay = "progress"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=473539640]
+libraries/ = SubResource("AnimationLibrary_1337t")
+autoplay = &"progress"
 
-[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon" node_paths=PackedStringArray("response_template")]
-unique_name_in_owner = true
+[node name="CenterContainer" type="CenterContainer" parent="Balloon" unique_id=473552711]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -290.5
-offset_top = -35.0
-offset_right = 290.5
-offset_bottom = 35.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/CenterContainer" unique_id=1321351341 node_paths=PackedStringArray("ResponseTemplate")]
+unique_name_in_owner = true
+layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = 2
 alignment = 1
 script = ExtResource("3_72ixx")
-response_template = NodePath("ResponseExample")
+ResponseTemplate = NodePath("ResponseExample")
+AutoFocusFirstItem = false
 
-[node name="ResponseExample" type="Button" parent="Balloon/ResponsesMenu"]
+[node name="ResponseExample" type="Button" parent="Balloon/CenterContainer/ResponsesMenu" unique_id=1595872767]
 layout_mode = 2
 text = "Response example"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=140912110]
 unique_name_in_owner = true
-
-[connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
-[connection signal="response_selected" from="Balloon/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]
