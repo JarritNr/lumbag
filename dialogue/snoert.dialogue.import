@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b7ju5nffqra4c"
+path="res://.godot/imported/snoert.dialogue-95bfaf890e3798a445143f4ea50ae6f0.tres"
+
+[deps]
+
+source_file="res://dialogue/snoert.dialogue"
+dest_files=["res://.godot/imported/snoert.dialogue-95bfaf890e3798a445143f4ea50ae6f0.tres"]
+
+[params]
+
+defaults=true

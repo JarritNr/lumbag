@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://b16pjoxm07ha5"]
 
 [ext_resource type="Script" uid="uid://bxuj1v7fvtbbr" path="res://scripts/DialogueBalloon.cs" id="1_36de5"]
+[ext_resource type="FontFile" uid="uid://brdgpbtlxu3go" path="res://assets/fonts/RomanAntique.ttf" id="2_3r1ia"]
 [ext_resource type="PackedScene" uid="uid://c3qmxhslp0dl7" path="res://addons/dialogue_manager/nodes/dialogue_label/DialogueLabel.tscn" id="2_a8ve6"]
+[ext_resource type="Texture2D" uid="uid://dnh7d07pwjkyd" path="res://assets/ui stuff/dialogue_window_2.png" id="2_opmx1"]
 [ext_resource type="Script" uid="uid://bf0gf4upyxj5l" path="res://addons/dialogue_manager/nodes/responses_menu/DialogueResponsesMenu.cs" id="3_72ixx"]
+[ext_resource type="Texture2D" uid="uid://o2v25lchsc8r" path="res://assets/ui stuff/dialogue_name_window.png" id="4_6uh3n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 content_margin_left = 20.0
@@ -52,28 +55,27 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkmqt"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vmaav"]
+texture = ExtResource("2_opmx1")
+texture_margin_left = 52.0
+texture_margin_top = 56.0
+texture_margin_right = 77.0
+texture_margin_bottom = 56.0
+expand_margin_top = 12.0
+expand_margin_bottom = 36.0
 
 [sub_resource type="Theme" id="Theme_qq3yp"]
-default_font_size = 20
+default_font = ExtResource("2_3r1ia")
+default_font_size = 25
 Button/styles/disabled = SubResource("StyleBoxFlat_spyqn")
 Button/styles/focus = SubResource("StyleBoxFlat_ri4m3")
 Button/styles/hover = SubResource("StyleBoxFlat_e0njw")
 Button/styles/normal = SubResource("StyleBoxFlat_e0njw")
-MarginContainer/constants/margin_bottom = 15
-MarginContainer/constants/margin_left = 30
-MarginContainer/constants/margin_right = 30
-MarginContainer/constants/margin_top = 15
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_qkmqt")
+MarginContainer/constants/margin_bottom = -13
+MarginContainer/constants/margin_left = 0
+MarginContainer/constants/margin_right = 0
+MarginContainer/constants/margin_top = 0
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_vmaav")
 
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001
@@ -110,6 +112,11 @@ _data = {
 &"RESET": SubResource("Animation_nlsx6"),
 &"progress": SubResource("Animation_qkmqt")
 }
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ukt2"]
+texture = ExtResource("4_6uh3n")
+texture_margin_left = 30.0
+texture_margin_right = 30.0
 
 [node name="ExampleBalloon" type="CanvasLayer" unique_id=615431052]
 layer = 100
@@ -150,23 +157,24 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1867683141]
-unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.501961)
-layout_mode = 2
-mouse_filter = 1
-bbcode_enabled = true
-text = "Character"
-fit_content = true
-scroll_active = false
-
 [node name="DialogueLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1739101537 instance=ExtResource("2_a8ve6")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-text = "Dialogue..."
+theme_override_colors/default_color = Color(0.23599762, 0.14021865, 0.067618065, 1)
+theme_override_constants/line_separation = 10
+theme_override_constants/table_v_separation = 10
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+fit_content = false
+scroll_following = true
+scroll_following_visible_characters = true
 
 [node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=534060310]
+modulate = Color(0.5765725, 0.44185755, 0.35457113, 1)
 custom_minimum_size = Vector2(20, 10)
 layout_mode = 2
 size_flags_vertical = 8
@@ -184,6 +192,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -4.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -200,6 +210,37 @@ AutoFocusFirstItem = false
 [node name="ResponseExample" type="Button" parent="Balloon/CenterContainer/ResponsesMenu" unique_id=1595872767]
 layout_mode = 2
 text = "Response example"
+
+[node name="PanelContainer" type="PanelContainer" parent="Balloon" unique_id=319784873]
+custom_maximum_size = Vector2(-1, 128)
+propagate_maximum_size = false
+layout_mode = 0
+offset_left = 58.0
+offset_top = 417.0
+offset_right = 128.0
+offset_bottom = 451.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_6ukt2")
+
+[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/PanelContainer" unique_id=1867683141]
+unique_name_in_owner = true
+self_modulate = Color(18.892157, 18.892157, 18.892157, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 17
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+bbcode_enabled = true
+text = "c"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+tab_size = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=140912110]
 unique_name_in_owner = true
