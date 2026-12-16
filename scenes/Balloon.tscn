@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://b16pjoxm07ha5"]
 
 [ext_resource type="Script" uid="uid://bxuj1v7fvtbbr" path="res://scripts/DialogueBalloon.cs" id="1_36de5"]
+[ext_resource type="Script" uid="uid://ieba5qflgdr1" path="res://scripts/PortraitManager.cs" id="1_portrait"]
 [ext_resource type="FontFile" uid="uid://brdgpbtlxu3go" path="res://assets/fonts/RomanAntique.ttf" id="2_3r1ia"]
 [ext_resource type="PackedScene" uid="uid://c3qmxhslp0dl7" path="res://addons/dialogue_manager/nodes/dialogue_label/DialogueLabel.tscn" id="2_a8ve6"]
-[ext_resource type="Texture2D" uid="uid://dnh7d07pwjkyd" path="res://assets/ui stuff/dialogue_window_2.png" id="2_opmx1"]
+[ext_resource type="Texture2D" uid="uid://dnh7d07pwjkyd" path="res://assets/ui/dialogue_window_2.png" id="2_opmx1"]
 [ext_resource type="Script" uid="uid://bf0gf4upyxj5l" path="res://addons/dialogue_manager/nodes/responses_menu/DialogueResponsesMenu.cs" id="3_72ixx"]
-[ext_resource type="Texture2D" uid="uid://o2v25lchsc8r" path="res://assets/ui stuff/dialogue_name_window.png" id="4_6uh3n"]
+[ext_resource type="Texture2D" uid="uid://o2v25lchsc8r" path="res://assets/ui/dialogue_name_window.png" id="4_6uh3n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 content_margin_left = 20.0
@@ -131,6 +132,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_qq3yp")
+
+[node name="PortraitManager" type="Control" parent="Balloon" unique_id=1647615743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_portrait")
+
+[node name="PortraitTexture" type="TextureRect" parent="Balloon/PortraitManager" unique_id=1534040803]
+layout_mode = 0
+offset_left = -53.0
+offset_top = 61.0
+offset_right = 362.0
+offset_bottom = 481.0
+expand_mode = 3
+flip_h = true
 
 [node name="MarginContainer" type="MarginContainer" parent="Balloon" unique_id=1192375565]
 layout_mode = 1

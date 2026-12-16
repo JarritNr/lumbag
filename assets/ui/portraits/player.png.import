@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b82xott0m7ude"
-path="res://.godot/imported/speechbubble.png-152c7a698f04cb0017402e8e97e9647c.ctex"
+uid="uid://cixx3l1bcxs4p"
+path="res://.godot/imported/player.png-1fdcf3e261459680ffbab30ba9c8632c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui stuff/speechbubble.png"
-dest_files=["res://.godot/imported/speechbubble.png-152c7a698f04cb0017402e8e97e9647c.ctex"]
+source_file="res://assets/ui/portraits/player.png"
+dest_files=["res://.godot/imported/player.png-1fdcf3e261459680ffbab30ba9c8632c.ctex"]
 
 [params]
 

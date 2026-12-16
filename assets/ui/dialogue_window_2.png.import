@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://o2v25lchsc8r"
-path="res://.godot/imported/dialogue_name_window.png-09b7b87ea1209f7aadd5aa845393da33.ctex"
+uid="uid://dnh7d07pwjkyd"
+path="res://.godot/imported/dialogue_window_2.png-cc5ca43521f092c9968390075db491b9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui stuff/dialogue_name_window.png"
-dest_files=["res://.godot/imported/dialogue_name_window.png-09b7b87ea1209f7aadd5aa845393da33.ctex"]
+source_file="res://assets/ui/dialogue_window_2.png"
+dest_files=["res://.godot/imported/dialogue_window_2.png-cc5ca43521f092c9968390075db491b9.ctex"]
 
 [params]
 
@@ -39,5 +39,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=128
+process/size_limit=0
 detect_3d/compress_to=1

@@ -13,6 +13,7 @@ namespace DialogueManagerRuntime
 
 
     Control balloon;
+    PortraitManager _portraitManager;
     RichTextLabel characterLabel;
     DialogueLabel dialogueLabel;
     DialogueResponsesMenu responsesMenu;
@@ -57,6 +58,8 @@ namespace DialogueManagerRuntime
       dialogueLabel = GetNode<DialogueLabel>("%DialogueLabel");
       responsesMenu = GetNode<DialogueResponsesMenu>("%ResponsesMenu");
       progress = GetNode<Polygon2D>("%Progress");
+      _portraitManager = balloon.GetNode<PortraitManager>("PortraitManager");
+
 
       balloon.Hide();
 
@@ -202,6 +205,7 @@ namespace DialogueManagerRuntime
       // Set up the character name
       characterLabel.Visible = !string.IsNullOrEmpty(dialogueLine.Character);
       characterLabel.Text = Tr(dialogueLine.Character, "dialogue");
+      _portraitManager.UpdatePortrait(dialogueLine.Character, dialogueLine.Tags);
 
       // Set up the dialogue
       dialogueLabel.Hide();
