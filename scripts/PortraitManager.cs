@@ -14,11 +14,11 @@ public partial class PortraitManager : Control
 
 	public void UpdatePortrait(string characterName, Array<string> tags)
 	{
-		if (current_portrait_texture != null) portrait.Texture = current_portrait_texture;
 		GD.Print(characterName + ": " + tags);
 
 		if(ArrayContainsString(tags, "entrance")){
-			LoadTexture(characterName);
+			ShowTexture(characterName);
+			//todo: add logic to make portrait fade in and slide from left to right
 		}
 		if(ArrayContainsString(tags, "neutral")){
 			ChangeMood("neutral");
@@ -27,7 +27,7 @@ public partial class PortraitManager : Control
 			HideTexture();
 		}
 		if(ArrayContainsString(tags, "show")){
-			ShowTexture();
+			ShowTexture(characterName);
 		}
 	}
 
@@ -39,10 +39,11 @@ public partial class PortraitManager : Control
 				GD.PushError($"Portrait texture not found: {portraitPath}");
 				return;
 			}
-			ShowTexture();
 	}
-	private void ShowTexture(){
+	private void ShowTexture(string name){
+		LoadTexture(name);
 		if(current_portrait_texture != null) portrait.Texture = current_portrait_texture;
+		ChangeMood("neutral");
 	}
 
 	private void HideTexture(){
@@ -56,7 +57,6 @@ public partial class PortraitManager : Control
 			return;
 		}
 		//todo: sets a specific area based on the mood
-		GD.Print("mood has been changed to " + mood);
 	}
 
 

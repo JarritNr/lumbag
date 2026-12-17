@@ -130,7 +130,7 @@ y_sort_enabled = true
 
 [node name="player" parent="Y-sorted" unique_id=1831293259 instance=ExtResource("1_uwrxv")]
 y_sort_enabled = false
-position = Vector2(-86, -1)
+position = Vector2(-86, 0)
 
 [node name="Camera2D" type="Camera2D" parent="Y-sorted/player" unique_id=1022726302]
 position = Vector2(1, 1)

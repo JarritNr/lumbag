@@ -2,6 +2,7 @@
 - in progress
 ________________________________________________________________________
 
+- add portrait entrance animation
 - snört sieht immernoch aus wie ein verfickter Hund
 - Holz stapelbar machen 
 - moneeten
